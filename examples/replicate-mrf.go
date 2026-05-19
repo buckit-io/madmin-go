@@ -26,7 +26,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/minio/madmin-go/v2"
+	"github.com/buckit-io/madmin-go/v2"
 )
 
 func main() {

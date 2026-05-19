@@ -112,7 +112,7 @@ func httpRespToErrorResponse(resp *http.Response) error {
 //
 // For example:
 //
-//	import admin "github.com/minio/madmin-go/v3"
+//	import admin "github.com/buckit-io/madmin-go/v3"
 //	...
 //	...
 //	ss, err := adm.ServiceStatus(...)
