@@ -33,7 +33,8 @@ func (adm *AdminClient) ExportBucketMetadata(ctx context.Context, bucket string)
 	queryValues := url.Values{}
 	queryValues.Set("bucket", bucket)
 
-	resp, err := adm.executeMethod(ctx,
+	resp, err := adm.executeMethod(
+		ctx,
 		http.MethodGet, requestData{
 			relPath:     path,
 			queryValues: queryValues,
@@ -86,7 +87,8 @@ func (adm *AdminClient) ImportBucketMetadata(ctx context.Context, bucket string,
 	queryValues := url.Values{}
 	queryValues.Set("bucket", bucket)
 
-	resp, err := adm.executeMethod(ctx,
+	resp, err := adm.executeMethod(
+		ctx,
 		http.MethodPut, requestData{
 			relPath:     path,
 			queryValues: queryValues,

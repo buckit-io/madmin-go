@@ -44,7 +44,7 @@ func (z *ObjectBitrotSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.Parts) >= int(zb0002) {
-				z.Parts = (z.Parts)[:zb0002]
+				z.Parts = z.Parts[:zb0002]
 			} else {
 				z.Parts = make([]int, zb0002)
 			}
@@ -166,7 +166,7 @@ func (z *ObjectBitrotSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.Parts) >= int(zb0002) {
-				z.Parts = (z.Parts)[:zb0002]
+				z.Parts = z.Parts[:zb0002]
 			} else {
 				z.Parts = make([]int, zb0002)
 			}
@@ -191,7 +191,7 @@ func (z *ObjectBitrotSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 
 // Msgsize returns an upper bound estimate of the number of bytes occupied by the serialized message
 func (z *ObjectBitrotSummary) Msgsize() (s int) {
-	s = 1 + 5 + msgp.StringPrefixSize + len(z.Host) + 5 + msgp.StringPrefixSize + len(z.Disk) + 6 + msgp.ArrayHeaderSize + (len(z.Parts) * (msgp.IntSize))
+	s = 1 + 5 + msgp.StringPrefixSize + len(z.Host) + 5 + msgp.StringPrefixSize + len(z.Disk) + 6 + msgp.ArrayHeaderSize + (len(z.Parts) * msgp.IntSize)
 	return
 }
 
@@ -245,7 +245,7 @@ func (z *ObjectMetaSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.Errors) >= int(zb0002) {
-				z.Errors = (z.Errors)[:zb0002]
+				z.Errors = z.Errors[:zb0002]
 			} else {
 				z.Errors = make([]string, zb0002)
 			}
@@ -269,7 +269,7 @@ func (z *ObjectMetaSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 		case "Signature":
-			err = dc.ReadExactBytes((z.Signature)[:])
+			err = dc.ReadExactBytes(z.Signature[:])
 			if err != nil {
 				err = msgp.WrapError(err, "Signature")
 				return
@@ -370,7 +370,7 @@ func (z *ObjectMetaSummary) EncodeMsg(en *msgp.Writer) (err error) {
 	if err != nil {
 		return
 	}
-	err = en.WriteBytes((z.Signature)[:])
+	err = en.WriteBytes(z.Signature[:])
 	if err != nil {
 		err = msgp.WrapError(err, "Signature")
 		return
@@ -408,7 +408,7 @@ func (z *ObjectMetaSummary) MarshalMsg(b []byte) (o []byte, err error) {
 	o = msgp.AppendInt64(o, z.ModTime)
 	// string "Signature"
 	o = append(o, 0xa9, 0x53, 0x69, 0x67, 0x6e, 0x61, 0x74, 0x75, 0x72, 0x65)
-	o = msgp.AppendBytes(o, (z.Signature)[:])
+	o = msgp.AppendBytes(o, z.Signature[:])
 	return
 }
 
@@ -462,7 +462,7 @@ func (z *ObjectMetaSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.Errors) >= int(zb0002) {
-				z.Errors = (z.Errors)[:zb0002]
+				z.Errors = z.Errors[:zb0002]
 			} else {
 				z.Errors = make([]string, zb0002)
 			}
@@ -486,7 +486,7 @@ func (z *ObjectMetaSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 		case "Signature":
-			bts, err = msgp.ReadExactBytes(bts, (z.Signature)[:])
+			bts, err = msgp.ReadExactBytes(bts, z.Signature[:])
 			if err != nil {
 				err = msgp.WrapError(err, "Signature")
 				return
@@ -509,7 +509,7 @@ func (z *ObjectMetaSummary) Msgsize() (s int) {
 	for za0001 := range z.Errors {
 		s += msgp.StringPrefixSize + len(z.Errors[za0001])
 	}
-	s += 15 + msgp.BoolSize + 8 + msgp.Int64Size + 10 + msgp.ArrayHeaderSize + (4 * (msgp.ByteSize))
+	s += 15 + msgp.BoolSize + 8 + msgp.Int64Size + 10 + msgp.ArrayHeaderSize + (4 * msgp.ByteSize)
 	return
 }
 
@@ -798,7 +798,7 @@ func (z *ObjectSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.Errors) >= int(zb0002) {
-				z.Errors = (z.Errors)[:zb0002]
+				z.Errors = z.Errors[:zb0002]
 			} else {
 				z.Errors = make([]string, zb0002)
 			}
@@ -835,7 +835,7 @@ func (z *ObjectSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.PartNumbers) >= int(zb0003) {
-				z.PartNumbers = (z.PartNumbers)[:zb0003]
+				z.PartNumbers = z.PartNumbers[:zb0003]
 			} else {
 				z.PartNumbers = make([]int, zb0003)
 			}
@@ -854,7 +854,7 @@ func (z *ObjectSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.ErasureDist) >= int(zb0004) {
-				z.ErasureDist = (z.ErasureDist)[:zb0004]
+				z.ErasureDist = z.ErasureDist[:zb0004]
 			} else {
 				z.ErasureDist = make([]uint8, zb0004)
 			}
@@ -873,7 +873,7 @@ func (z *ObjectSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.Metas) >= int(zb0005) {
-				z.Metas = (z.Metas)[:zb0005]
+				z.Metas = z.Metas[:zb0005]
 			} else {
 				z.Metas = make([]*ObjectMetaSummary, zb0005)
 			}
@@ -904,7 +904,7 @@ func (z *ObjectSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.Parts) >= int(zb0006) {
-				z.Parts = (z.Parts)[:zb0006]
+				z.Parts = z.Parts[:zb0006]
 			} else {
 				z.Parts = make([]*ObjectPartSummary, zb0006)
 			}
@@ -935,7 +935,7 @@ func (z *ObjectSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.Unknown) >= int(zb0007) {
-				z.Unknown = (z.Unknown)[:zb0007]
+				z.Unknown = z.Unknown[:zb0007]
 			} else {
 				z.Unknown = make([]*ObjectUnknownSummary, zb0007)
 			}
@@ -966,7 +966,7 @@ func (z *ObjectSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.Versions) >= int(zb0008) {
-				z.Versions = (z.Versions)[:zb0008]
+				z.Versions = z.Versions[:zb0008]
 			} else {
 				z.Versions = make([]*ObjectVersionSummary, zb0008)
 			}
@@ -997,7 +997,7 @@ func (z *ObjectSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.Bitrot) >= int(zb0009) {
-				z.Bitrot = (z.Bitrot)[:zb0009]
+				z.Bitrot = z.Bitrot[:zb0009]
 			} else {
 				z.Bitrot = make([]*ObjectBitrotSummary, zb0009)
 			}
@@ -1387,7 +1387,7 @@ func (z *ObjectSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.Errors) >= int(zb0002) {
-				z.Errors = (z.Errors)[:zb0002]
+				z.Errors = z.Errors[:zb0002]
 			} else {
 				z.Errors = make([]string, zb0002)
 			}
@@ -1424,7 +1424,7 @@ func (z *ObjectSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.PartNumbers) >= int(zb0003) {
-				z.PartNumbers = (z.PartNumbers)[:zb0003]
+				z.PartNumbers = z.PartNumbers[:zb0003]
 			} else {
 				z.PartNumbers = make([]int, zb0003)
 			}
@@ -1443,7 +1443,7 @@ func (z *ObjectSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.ErasureDist) >= int(zb0004) {
-				z.ErasureDist = (z.ErasureDist)[:zb0004]
+				z.ErasureDist = z.ErasureDist[:zb0004]
 			} else {
 				z.ErasureDist = make([]uint8, zb0004)
 			}
@@ -1462,7 +1462,7 @@ func (z *ObjectSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.Metas) >= int(zb0005) {
-				z.Metas = (z.Metas)[:zb0005]
+				z.Metas = z.Metas[:zb0005]
 			} else {
 				z.Metas = make([]*ObjectMetaSummary, zb0005)
 			}
@@ -1492,7 +1492,7 @@ func (z *ObjectSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.Parts) >= int(zb0006) {
-				z.Parts = (z.Parts)[:zb0006]
+				z.Parts = z.Parts[:zb0006]
 			} else {
 				z.Parts = make([]*ObjectPartSummary, zb0006)
 			}
@@ -1522,7 +1522,7 @@ func (z *ObjectSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.Unknown) >= int(zb0007) {
-				z.Unknown = (z.Unknown)[:zb0007]
+				z.Unknown = z.Unknown[:zb0007]
 			} else {
 				z.Unknown = make([]*ObjectUnknownSummary, zb0007)
 			}
@@ -1552,7 +1552,7 @@ func (z *ObjectSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.Versions) >= int(zb0008) {
-				z.Versions = (z.Versions)[:zb0008]
+				z.Versions = z.Versions[:zb0008]
 			} else {
 				z.Versions = make([]*ObjectVersionSummary, zb0008)
 			}
@@ -1582,7 +1582,7 @@ func (z *ObjectSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.Bitrot) >= int(zb0009) {
-				z.Bitrot = (z.Bitrot)[:zb0009]
+				z.Bitrot = z.Bitrot[:zb0009]
 			} else {
 				z.Bitrot = make([]*ObjectBitrotSummary, zb0009)
 			}
@@ -1622,7 +1622,7 @@ func (z *ObjectSummary) Msgsize() (s int) {
 	for za0001 := range z.Errors {
 		s += msgp.StringPrefixSize + len(z.Errors[za0001])
 	}
-	s += 8 + msgp.StringPrefixSize + len(z.DataDir) + 8 + msgp.StringPrefixSize + len(z.Version) + 9 + msgp.BoolSize + 12 + msgp.ArrayHeaderSize + (len(z.PartNumbers) * (msgp.IntSize)) + 12 + msgp.ArrayHeaderSize + (len(z.ErasureDist) * (msgp.Uint8Size)) + 6 + msgp.ArrayHeaderSize
+	s += 8 + msgp.StringPrefixSize + len(z.DataDir) + 8 + msgp.StringPrefixSize + len(z.Version) + 9 + msgp.BoolSize + 12 + msgp.ArrayHeaderSize + (len(z.PartNumbers) * msgp.IntSize) + 12 + msgp.ArrayHeaderSize + (len(z.ErasureDist) * msgp.Uint8Size) + 6 + msgp.ArrayHeaderSize
 	for za0004 := range z.Metas {
 		if z.Metas[za0004] == nil {
 			s += msgp.NilSize

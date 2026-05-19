@@ -203,7 +203,8 @@ type BatchJobResult struct {
 
 // StartBatchJob start a new batch job, input job description is in YAML.
 func (adm *AdminClient) StartBatchJob(ctx context.Context, job string) (BatchJobResult, error) {
-	resp, err := adm.executeMethod(ctx, http.MethodPost,
+	resp, err := adm.executeMethod(
+		ctx, http.MethodPost,
 		requestData{
 			relPath: adminAPIPrefix + "/start-job",
 			content: []byte(job),
@@ -236,7 +237,8 @@ func (adm *AdminClient) BatchJobStatus(ctx context.Context, jobID string) (Batch
 	values := make(url.Values)
 	values.Set("jobId", jobID)
 
-	resp, err := adm.executeMethod(ctx, http.MethodGet,
+	resp, err := adm.executeMethod(
+		ctx, http.MethodGet,
 		requestData{
 			relPath:     adminAPIPrefix + "/status-job",
 			queryValues: values,
@@ -264,7 +266,8 @@ func (adm *AdminClient) DescribeBatchJob(ctx context.Context, jobID string) (str
 	values := make(url.Values)
 	values.Set("jobId", jobID)
 
-	resp, err := adm.executeMethod(ctx, http.MethodGet,
+	resp, err := adm.executeMethod(
+		ctx, http.MethodGet,
 		requestData{
 			relPath:     adminAPIPrefix + "/describe-job",
 			queryValues: values,
@@ -309,7 +312,8 @@ func (adm *AdminClient) GenerateBatchJob(_ context.Context, opts GenerateBatchJo
 // GetSupportedBatchJobTypes returns the list of server supported batch job
 // types.
 func (adm *AdminClient) GetSupportedBatchJobTypes(ctx context.Context) (supportedTypes []BatchJobType, apiUnavailable bool, err error) {
-	resp, err := adm.executeMethod(ctx, http.MethodGet,
+	resp, err := adm.executeMethod(
+		ctx, http.MethodGet,
 		requestData{
 			relPath: adminAPIPrefix + "/list-supported-job-types",
 		},
@@ -344,7 +348,8 @@ func (adm *AdminClient) GenerateBatchJobV2(ctx context.Context, opts GenerateBat
 	values := make(url.Values)
 	values.Set("jobType", string(opts.Type))
 
-	resp, err := adm.executeMethod(ctx, http.MethodGet,
+	resp, err := adm.executeMethod(
+		ctx, http.MethodGet,
 		requestData{
 			relPath:     adminAPIPrefix + "/generate-job",
 			queryValues: values,
@@ -389,7 +394,8 @@ func (adm *AdminClient) ListBatchJobs(ctx context.Context, fl *ListBatchJobsFilt
 	values := make(url.Values)
 	values.Set("jobType", fl.ByJobType)
 
-	resp, err := adm.executeMethod(ctx, http.MethodGet,
+	resp, err := adm.executeMethod(
+		ctx, http.MethodGet,
 		requestData{
 			relPath:     adminAPIPrefix + "/list-jobs",
 			queryValues: values,
@@ -418,7 +424,8 @@ func (adm *AdminClient) CancelBatchJob(ctx context.Context, jobID string) error 
 	values := make(url.Values)
 	values.Set("id", jobID)
 
-	resp, err := adm.executeMethod(ctx, http.MethodDelete,
+	resp, err := adm.executeMethod(
+		ctx, http.MethodDelete,
 		requestData{
 			relPath:     adminAPIPrefix + "/cancel-job",
 			queryValues: values,

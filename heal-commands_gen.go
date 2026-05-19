@@ -32,7 +32,7 @@ func (z *BgHealState) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.OfflineEndpoints) >= int(zb0002) {
-				z.OfflineEndpoints = (z.OfflineEndpoints)[:zb0002]
+				z.OfflineEndpoints = z.OfflineEndpoints[:zb0002]
 			} else {
 				z.OfflineEndpoints = make([]string, zb0002)
 			}
@@ -57,7 +57,7 @@ func (z *BgHealState) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.HealDisks) >= int(zb0003) {
-				z.HealDisks = (z.HealDisks)[:zb0003]
+				z.HealDisks = z.HealDisks[:zb0003]
 			} else {
 				z.HealDisks = make([]string, zb0003)
 			}
@@ -76,7 +76,7 @@ func (z *BgHealState) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.Sets) >= int(zb0004) {
-				z.Sets = (z.Sets)[:zb0004]
+				z.Sets = z.Sets[:zb0004]
 			} else {
 				z.Sets = make([]SetStatus, zb0004)
 			}
@@ -392,7 +392,7 @@ func (z *BgHealState) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.OfflineEndpoints) >= int(zb0002) {
-				z.OfflineEndpoints = (z.OfflineEndpoints)[:zb0002]
+				z.OfflineEndpoints = z.OfflineEndpoints[:zb0002]
 			} else {
 				z.OfflineEndpoints = make([]string, zb0002)
 			}
@@ -417,7 +417,7 @@ func (z *BgHealState) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.HealDisks) >= int(zb0003) {
-				z.HealDisks = (z.HealDisks)[:zb0003]
+				z.HealDisks = z.HealDisks[:zb0003]
 			} else {
 				z.HealDisks = make([]string, zb0003)
 			}
@@ -436,7 +436,7 @@ func (z *BgHealState) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.Sets) >= int(zb0004) {
-				z.Sets = (z.Sets)[:zb0004]
+				z.Sets = z.Sets[:zb0004]
 			} else {
 				z.Sets = make([]SetStatus, zb0004)
 			}
@@ -1354,7 +1354,7 @@ func (z *HealResultItem) DecodeMsg(dc *msgp.Reader) (err error) {
 						return
 					}
 					if cap(z.Before.Drives) >= int(zb0004) {
-						z.Before.Drives = (z.Before.Drives)[:zb0004]
+						z.Before.Drives = z.Before.Drives[:zb0004]
 					} else {
 						z.Before.Drives = make([]HealDriveInfo, zb0004)
 					}
@@ -1431,7 +1431,7 @@ func (z *HealResultItem) DecodeMsg(dc *msgp.Reader) (err error) {
 						return
 					}
 					if cap(z.After.Drives) >= int(zb0007) {
-						z.After.Drives = (z.After.Drives)[:zb0007]
+						z.After.Drives = z.After.Drives[:zb0007]
 					} else {
 						z.After.Drives = make([]HealDriveInfo, zb0007)
 					}
@@ -1955,7 +1955,7 @@ func (z *HealResultItem) UnmarshalMsg(bts []byte) (o []byte, err error) {
 						return
 					}
 					if cap(z.Before.Drives) >= int(zb0004) {
-						z.Before.Drives = (z.Before.Drives)[:zb0004]
+						z.Before.Drives = z.Before.Drives[:zb0004]
 					} else {
 						z.Before.Drives = make([]HealDriveInfo, zb0004)
 					}
@@ -2032,7 +2032,7 @@ func (z *HealResultItem) UnmarshalMsg(bts []byte) (o []byte, err error) {
 						return
 					}
 					if cap(z.After.Drives) >= int(zb0007) {
-						z.After.Drives = (z.After.Drives)[:zb0007]
+						z.After.Drives = z.After.Drives[:zb0007]
 					} else {
 						z.After.Drives = make([]HealDriveInfo, zb0007)
 					}
@@ -2537,7 +2537,7 @@ func (z *HealTaskStatus) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.Items) >= int(zb0002) {
-				z.Items = (z.Items)[:zb0002]
+				z.Items = z.Items[:zb0002]
 			} else {
 				z.Items = make([]HealResultItem, zb0002)
 			}
@@ -2746,7 +2746,7 @@ func (z *HealTaskStatus) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.Items) >= int(zb0002) {
-				z.Items = (z.Items)[:zb0002]
+				z.Items = z.Items[:zb0002]
 			} else {
 				z.Items = make([]HealResultItem, zb0002)
 			}
@@ -2942,7 +2942,7 @@ func (z *HealingDisk) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.QueuedBuckets) >= int(zb0002) {
-				z.QueuedBuckets = (z.QueuedBuckets)[:zb0002]
+				z.QueuedBuckets = z.QueuedBuckets[:zb0002]
 			} else {
 				z.QueuedBuckets = make([]string, zb0002)
 			}
@@ -2961,7 +2961,7 @@ func (z *HealingDisk) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.HealedBuckets) >= int(zb0003) {
-				z.HealedBuckets = (z.HealedBuckets)[:zb0003]
+				z.HealedBuckets = z.HealedBuckets[:zb0003]
 			} else {
 				z.HealedBuckets = make([]string, zb0003)
 			}
@@ -3528,7 +3528,7 @@ func (z *HealingDisk) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.QueuedBuckets) >= int(zb0002) {
-				z.QueuedBuckets = (z.QueuedBuckets)[:zb0002]
+				z.QueuedBuckets = z.QueuedBuckets[:zb0002]
 			} else {
 				z.QueuedBuckets = make([]string, zb0002)
 			}
@@ -3547,7 +3547,7 @@ func (z *HealingDisk) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.HealedBuckets) >= int(zb0003) {
-				z.HealedBuckets = (z.HealedBuckets)[:zb0003]
+				z.HealedBuckets = z.HealedBuckets[:zb0003]
 			} else {
 				z.HealedBuckets = make([]string, zb0003)
 			}
@@ -3842,7 +3842,7 @@ func (z *SetStatus) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.Disks) >= int(zb0002) {
-				z.Disks = (z.Disks)[:zb0002]
+				z.Disks = z.Disks[:zb0002]
 			} else {
 				z.Disks = make([]Disk, zb0002)
 			}
@@ -4044,7 +4044,7 @@ func (z *SetStatus) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.Disks) >= int(zb0002) {
-				z.Disks = (z.Disks)[:zb0002]
+				z.Disks = z.Disks[:zb0002]
 			} else {
 				z.Disks = make([]Disk, zb0002)
 			}

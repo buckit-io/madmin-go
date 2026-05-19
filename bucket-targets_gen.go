@@ -1024,7 +1024,7 @@ func (z *BucketTargets) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.Targets) >= int(zb0002) {
-				z.Targets = (z.Targets)[:zb0002]
+				z.Targets = z.Targets[:zb0002]
 			} else {
 				z.Targets = make([]BucketTarget, zb0002)
 			}
@@ -1112,7 +1112,7 @@ func (z *BucketTargets) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.Targets) >= int(zb0002) {
-				z.Targets = (z.Targets)[:zb0002]
+				z.Targets = z.Targets[:zb0002]
 			} else {
 				z.Targets = make([]BucketTarget, zb0002)
 			}

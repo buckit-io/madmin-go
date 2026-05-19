@@ -72,7 +72,8 @@ func (adm *AdminClient) ForceUnlock(ctx context.Context, paths ...string) error 
 	// Execute POST on /minio/admin/v3/force-unlock
 	queryVals := make(url.Values)
 	queryVals.Set("paths", strings.Join(paths, ","))
-	resp, err := adm.executeMethod(ctx,
+	resp, err := adm.executeMethod(
+		ctx,
 		http.MethodPost,
 		requestData{
 			relPath:     adminAPIPrefix + "/force-unlock",
@@ -100,7 +101,8 @@ func (adm *AdminClient) TopLocksWithOpts(ctx context.Context, opts TopLockOpts) 
 	queryVals := make(url.Values)
 	queryVals.Set("count", strconv.Itoa(opts.Count))
 	queryVals.Set("stale", strconv.FormatBool(opts.Stale))
-	resp, err := adm.executeMethod(ctx,
+	resp, err := adm.executeMethod(
+		ctx,
 		http.MethodGet,
 		requestData{
 			relPath:     adminAPIPrefix + "/top/locks",

@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"time"
 
-	jwtgo "github.com/golang-jwt/jwt/v4"
 	"github.com/buckit-io/minio-go/v7/pkg/credentials"
+	jwtgo "github.com/golang-jwt/jwt/v4"
 )
 
 const (

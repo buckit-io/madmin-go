@@ -83,7 +83,8 @@ func (adm *AdminClient) AccountInfo(ctx context.Context, opts AccountOpts) (Acco
 	if opts.PrefixUsage {
 		q.Set("prefix-usage", "true")
 	}
-	resp, err := adm.executeMethod(ctx, http.MethodGet,
+	resp, err := adm.executeMethod(
+		ctx, http.MethodGet,
 		requestData{
 			relPath:     adminAPIPrefix + "/accountinfo",
 			queryValues: q,

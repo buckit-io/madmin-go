@@ -102,7 +102,8 @@ func (adm *AdminClient) serviceCallActionV2(ctx context.Context, opts ServiceAct
 	queryValues.Set("type", "2")
 
 	// Request API to Restart server
-	resp, err := adm.executeMethod(ctx,
+	resp, err := adm.executeMethod(
+		ctx,
 		http.MethodPost, requestData{
 			relPath:     adminAPIPrefix + "/service",
 			queryValues: queryValues,

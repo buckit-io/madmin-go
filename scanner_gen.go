@@ -72,7 +72,7 @@ func (z *BucketScanInfo) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if cap(z.Completed) >= int(zb0002) {
-				z.Completed = (z.Completed)[:zb0002]
+				z.Completed = z.Completed[:zb0002]
 			} else {
 				z.Completed = make([]time.Time, zb0002)
 			}
@@ -311,7 +311,7 @@ func (z *BucketScanInfo) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if cap(z.Completed) >= int(zb0002) {
-				z.Completed = (z.Completed)[:zb0002]
+				z.Completed = z.Completed[:zb0002]
 			} else {
 				z.Completed = make([]time.Time, zb0002)
 			}
@@ -342,6 +342,6 @@ func (z *BucketScanInfo) UnmarshalMsg(bts []byte) (o []byte, err error) {
 
 // Msgsize returns an upper bound estimate of the number of bytes occupied by the serialized message
 func (z *BucketScanInfo) Msgsize() (s int) {
-	s = 1 + 5 + msgp.IntSize + 4 + msgp.IntSize + 6 + msgp.Uint64Size + 8 + msgp.BoolSize + 12 + msgp.TimeSize + 13 + msgp.TimeSize + 10 + msgp.ArrayHeaderSize + (len(z.Completed) * (msgp.TimeSize))
+	s = 1 + 5 + msgp.IntSize + 4 + msgp.IntSize + 6 + msgp.Uint64Size + 8 + msgp.BoolSize + 12 + msgp.TimeSize + 13 + msgp.TimeSize + 10 + msgp.ArrayHeaderSize + (len(z.Completed) * msgp.TimeSize)
 	return
 }

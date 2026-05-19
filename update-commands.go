@@ -60,7 +60,8 @@ func (adm *AdminClient) ServerUpdateV2(ctx context.Context, opts ServerUpdateOpt
 	queryValues.Set("dry-run", strconv.FormatBool(opts.DryRun))
 
 	// Request API to Restart server
-	resp, err := adm.executeMethod(ctx,
+	resp, err := adm.executeMethod(
+		ctx,
 		http.MethodPost, requestData{
 			relPath:     adminAPIPrefix + "/update",
 			queryValues: queryValues,
@@ -96,7 +97,8 @@ func (adm *AdminClient) ServerUpdate(ctx context.Context, updateURL string) (us 
 	queryValues.Set("updateURL", updateURL)
 
 	// Request API to Restart server
-	resp, err := adm.executeMethod(ctx,
+	resp, err := adm.executeMethod(
+		ctx,
 		http.MethodPost, requestData{
 			relPath:     adminAPIPrefix + "/update",
 			queryValues: queryValues,

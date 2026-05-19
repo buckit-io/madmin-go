@@ -107,7 +107,8 @@ type IAMErrPolicyEntity struct {
 func (adm *AdminClient) ExportIAM(ctx context.Context) (io.ReadCloser, error) {
 	path := adminAPIPrefix + "/export-iam"
 
-	resp, err := adm.executeMethod(ctx,
+	resp, err := adm.executeMethod(
+		ctx,
 		http.MethodGet, requestData{
 			relPath: path,
 		},
@@ -131,7 +132,8 @@ func (adm *AdminClient) ImportIAM(ctx context.Context, contentReader io.ReadClos
 	}
 
 	path := adminAPIPrefix + "/import-iam"
-	resp, err := adm.executeMethod(ctx,
+	resp, err := adm.executeMethod(
+		ctx,
 		http.MethodPut, requestData{
 			relPath: path,
 			content: content,
@@ -157,7 +159,8 @@ func (adm *AdminClient) ImportIAMV2(ctx context.Context, contentReader io.ReadCl
 	}
 
 	path := adminAPIPrefix + "/import-iam-v2"
-	resp, err := adm.executeMethod(ctx,
+	resp, err := adm.executeMethod(
+		ctx,
 		http.MethodPut, requestData{
 			relPath: path,
 			content: content,
