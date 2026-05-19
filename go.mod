@@ -3,6 +3,7 @@ module github.com/buckit-io/madmin-go/v3
 go 1.25
 
 require (
+	github.com/buckit-io/minio-go/v7 v7.0.0-20260518233947-e88e1acf1753
 	github.com/cespare/xxhash/v2 v2.3.0
 	github.com/dustin/go-humanize v1.0.1
 	github.com/golang-jwt/jwt/v4 v4.5.2
@@ -19,10 +20,8 @@ require (
 )
 
 require (
-	github.com/buckit-io/minio-go/v7 v7.0.0-20260518233947-e88e1acf1753 // indirect
 	github.com/go-ini/ini v1.67.0 // indirect
 	github.com/go-ole/go-ole v1.3.0 // indirect
-	github.com/goccy/go-json v0.10.5 // indirect
 	github.com/golang/protobuf v1.5.4 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/klauspost/compress v1.18.2 // indirect
