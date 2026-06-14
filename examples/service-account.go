@@ -3,9 +3,9 @@
 // +build ignore
 
 //
-// Copyright (c) 2015-2022 MinIO, Inc.
+// Copyright (c) Buckit, Inc.
 //
-// This file is part of MinIO Object Storage stack
+// This file is part of Buckit shared library
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU Affero General Public License as
@@ -38,7 +38,7 @@ func main() {
 
 	// API requests are secure (HTTPS) if secure=true and insecure (HTTP) otherwise.
 	// New returns an MinIO Admin client object.
-	madminClient, err := madmin.New("your-minio.example.com:9000", "YOUR-ACCESSKEYID", "YOUR-SECRETACCESSKEY", true)
+	madminClient, err := madmin.New("your-buckit.example.com:9000", "YOUR-ACCESSKEYID", "YOUR-SECRETACCESSKEY", true)
 	if err != nil {
 		log.Fatalln(err)
 	}
