@@ -1,13 +1,8 @@
-# Golang Admin Client API Reference [![Slack](https://slack.min.io/slack?type=svg)](https://slack.min.io)
-The MinIO Admin Golang Client SDK provides APIs to manage MinIO services.
+# madmin-go
 
-This quickstart guide will show you how to install the MinIO Admin client SDK, connect to MinIO admin service, and provide a walkthrough of a simple file uploader.
+Buckit Admin Go SDK — `github.com/buckit-io/madmin-go/v3`
 
-This document assumes that you have a working [Golang setup](https://golang.org/doc/install).
-
-## Initialize MinIO Admin Client object.
-
-##  MinIO
+Admin API client for Buckit clusters: heal, IAM, metrics, KMS, and cluster operations.
 
 ```go
 
@@ -16,15 +11,15 @@ package main
 import (
     "fmt"
 
-    "github.com/minio/madmin-go/v3"
+    "github.com/buckit-io/madmin-go/v3"
 )
 
 func main() {
     // Use a secure connection.
     ssl := true
 
-    // Initialize minio client object.
-    mdmClnt, err := madmin.New("your-minio.example.com:9000", "YOUR-ACCESSKEYID", "YOUR-SECRETKEY", ssl)
+    // Initialize Buckit admin client object.
+    mdmClnt, err := madmin.New("your-buckit.example.com:9000", "YOUR-ACCESSKEYID", "YOUR-SECRETKEY", ssl)
     if err != nil {
         fmt.Println(err)
         return
@@ -104,7 +99,7 @@ Fetch service status, replies disk space used, backend type and total disks offl
 
 <a name="ServiceRestart"></a>
 ### ServiceRestart(ctx context.Context) error
-Sends a service action restart command to MinIO server.
+Sends a service action restart command to Buckit server.
 
  __Example__
 
@@ -119,7 +114,7 @@ Sends a service action restart command to MinIO server.
 
 <a name="ServiceStop"></a>
 ### ServiceStop(ctx context.Context) error
-Sends a service action stop command to MinIO server.
+Sends a service action stop command to Buckit server.
 
  __Example__
 
@@ -134,7 +129,7 @@ Sends a service action stop command to MinIO server.
 
 <a name="ServiceTrace"></a>
 ### ServiceTrace(ctx context.Context, allTrace bool, doneCh <-chan struct{}) <-chan TraceInfo
-Enable HTTP request tracing on all nodes in a MinIO cluster
+Enable HTTP request tracing on all nodes in a Buckit cluster
 
 __Example__
 
@@ -359,7 +354,7 @@ l
 
 <a name="GetConfig"></a>
 ### GetConfig(ctx context.Context) ([]byte, error)
-Get current `config.json` of a MinIO server.
+Get current `config.json` of a Buckit server.
 
 __Example__
 
@@ -382,7 +377,7 @@ __Example__
 
 <a name="SetConfig"></a>
 ### SetConfig(ctx context.Context, config io.Reader) error
-Set a new `config.json` for a MinIO server.
+Set a new `config.json` for a Buckit server.
 
 __Example__
 
@@ -398,7 +393,7 @@ __Example__
 
 <a name="TopLocks"></a>
 ### TopLocks(ctx context.Context) (LockEntries, error)
-Get the oldest locks from MinIO server.
+Get the oldest locks from Buckit server.
 
 __Example__
 
@@ -420,7 +415,7 @@ __Example__
 
 <a name="AddCannedPolicy"></a>
 ### AddCannedPolicy(ctx context.Context, policyName string, policy *iampolicy.Policy) error
-Create a new canned policy on MinIO server.
+Create a new canned policy on Buckit server.
 
 __Example__
 
@@ -437,7 +432,7 @@ __Example__
 
 <a name="AddUser"></a>
 ### AddUser(ctx context.Context, user string, secret string) error
-Add a new user on a MinIO server.
+Add a new user on a Buckit server.
 
 __Example__
 
@@ -449,7 +444,7 @@ __Example__
 
 <a name="SetPolicy"></a>
 ### SetPolicy(ctx context.Context, policyName, entityName string, isGroup bool) error
-Enable a canned policy `get-only` for a given user or group on MinIO server.
+Enable a canned policy `get-only` for a given user or group on Buckit server.
 
 __Example__
 
@@ -461,7 +456,7 @@ __Example__
 
 <a name="ListUsers"></a>
 ### ListUsers(ctx context.Context) (map[string]UserInfo, error)
-Lists all users on MinIO server.
+Lists all users on Buckit server.
 
 __Example__
 
@@ -479,7 +474,7 @@ __Example__
 
 <a name="ServerUpdate"></a>
 ### ServerUpdate(ctx context.Context, updateURL string) (ServerUpdateStatus, error)
-Sends a update command to MinIO server, to update MinIO server to latest release. In distributed setup it updates all servers atomically.
+Sends a update command to Buckit server, to update Buckit server to latest release. In distributed setup it updates all servers atomically.
 
  __Example__
 
@@ -553,7 +548,7 @@ __Example__
 <a name="GetKeyStatus"></a>
 ### GetKeyStatus(ctx context.Context, keyID string) (*KMSKeyStatus, error)
 Requests status information about one particular KMS master key
-from a MinIO server. The keyID is optional and the server will
+from a Buckit server. The keyID is optional and the server will
 use the default master key (configured via `MINIO_KMS_VAULT_KEY_NAME`
 or `MINIO_KMS_MASTER_KEY`) if the keyID is empty.
 
@@ -576,5 +571,5 @@ __Example__
 ```
 
 ## License
-All versions of this SDK starting from [v2.0.0](https://github.com/minio/madmin-go/releases/tag/v2.0.0) are distributed under the GNU AGPLv3 license that can be found in the [LICENSE](https://github.com/minio/madmin-go/blob/master/LICENSE) file.
+All versions of this SDK starting from [v2.0.0](https://github.com/buckit-io/madmin-go/releases/tag/v2.0.0) are distributed under the GNU AGPLv3 license that can be found in the [LICENSE](https://github.com/buckit-io/madmin-go/blob/master/LICENSE) file.
 
