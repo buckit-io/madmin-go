@@ -1,13 +1,14 @@
-# Golang Admin Client API Reference [![Slack](https://slack.min.io/slack?type=svg)](https://slack.min.io)
-The MinIO Admin Golang Client SDK provides APIs to manage MinIO services.
+# Buckit Golang Admin Client API Reference
+This repository is part of the Buckit project and provides the Buckit-maintained Golang Admin Client SDK for MinIO-compatible admin APIs.
+It is forked from the open source [MinIO Go Admin Client SDK](https://github.com/minio/madmin-go).
 
-This quickstart guide will show you how to install the MinIO Admin client SDK, connect to MinIO admin service, and provide a walkthrough of a simple file uploader.
+This quickstart guide will show you how to install the Buckit Admin client SDK, connect to the admin service, and provide a walkthrough of a simple file uploader.
 
 This document assumes that you have a working [Golang setup](https://golang.org/doc/install).
 
-## Initialize MinIO Admin Client object.
+## Initialize Buckit Admin Client object.
 
-##  MinIO
+##  Buckit
 
 ```go
 
@@ -16,7 +17,7 @@ package main
 import (
     "fmt"
 
-    "github.com/minio/madmin-go/v3"
+    "github.com/buckit-io/madmin-go/v3"
 )
 
 func main() {
@@ -576,5 +577,4 @@ __Example__
 ```
 
 ## License
-All versions of this SDK starting from [v2.0.0](https://github.com/minio/madmin-go/releases/tag/v2.0.0) are distributed under the GNU AGPLv3 license that can be found in the [LICENSE](https://github.com/minio/madmin-go/blob/master/LICENSE) file.
-
+This repository is part of the Buckit project. All versions of this SDK starting from [v2.0.0](https://github.com/buckit-io/madmin-go/releases/tag/v2.0.0) are distributed under the GNU AGPLv3 license that can be found in the [LICENSE](https://github.com/buckit-io/madmin-go/blob/master/LICENSE) file.
