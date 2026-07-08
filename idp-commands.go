@@ -29,7 +29,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/buckit-io/minio-go/v7/pkg/set"
+	"github.com/buckit-io/buckit-go/v7/pkg/set"
 )
 
 // AddOrUpdateIDPConfig - creates a new or updates an existing IDP

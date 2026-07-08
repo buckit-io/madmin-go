@@ -35,7 +35,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/buckit-io/minio-go/v7/pkg/s3utils"
+	"github.com/buckit-io/buckit-go/v7/pkg/s3utils"
 	"golang.org/x/net/publicsuffix"
 )
 
