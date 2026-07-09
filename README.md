@@ -1,6 +1,9 @@
 # Buckit Golang Admin Client API Reference
 This repository is part of the Buckit project and provides the Buckit-maintained Golang Admin Client SDK for MinIO-compatible admin APIs.
-It is forked from the open source [MinIO Go Admin Client SDK](https://github.com/minio/madmin-go).
+> [!NOTE]
+> This repository is forked from the original open source [MinIO Go Admin Client SDK](https://github.com/minio/madmin-go)
+> and is maintained by Buckit project. See the LICENSE and NOTICE files for licensing and attribution
+> information.
 
 This quickstart guide will show you how to install the Buckit Admin client SDK, connect to the admin service, and provide a walkthrough of a simple file uploader.
 
